@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
   },
   statValue: { fontFamily: fonts.display, fontSize: 26 },
   statLabel: { fontFamily: fonts.body, fontSize: 12, marginTop: 2 },
-  bottom: { paddingHorizontal: space.xl },
+  bottom: { paddingHorizontal: space.xl, maxWidth: 560, width: '100%', alignSelf: 'center' },
   timeRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 7 },
   timeText: { fontFamily: fonts.bodySemi, fontSize: 12 },
   track: { height: 5, borderRadius: 3, overflow: 'hidden' },

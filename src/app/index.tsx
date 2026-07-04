@@ -197,7 +197,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: canvas.base },
   headerWash: { position: 'absolute', top: 0, left: 0, right: 0, pointerEvents: 'none' },
-  content: { paddingHorizontal: space.lg },
+  content: { paddingHorizontal: space.lg, maxWidth: 560, width: '100%', alignSelf: 'center' },
   brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brand: { fontFamily: fonts.display, fontSize: 16, color: ink.soft, letterSpacing: 2.5 },
   statsPill: {
