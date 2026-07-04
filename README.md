@@ -1,56 +1,94 @@
-# Welcome to your Expo app 👋
+# Stillwave
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A calm, pastel breathing-practice app. Nine breathing methods — from Buddhist
+mindful breathing to Wim Hof-style power rounds — each with its own living
+animation, rhythm, teaching card and safety guidance. Built with Expo /
+React Native so the same codebase ships to iOS, Android and the web (PWA).
 
-## Get started
+<p>
+  <em>Lavender nights for 4·7·8, seafoam waves for coherent breathing, a sage
+  lotus for alternate nostril, embers for power breath — every method breathes
+  differently.</em>
+</p>
 
-1. Install dependencies
+## The methods
 
-   ```bash
-   npm install
-   ```
+| Category    | Method                | Pattern                    | Visual              |
+| ----------- | --------------------- | -------------------------- | ------------------- |
+| Foundations | Mindful Breath        | 4 in · 6 out               | Blooming flower     |
+| Foundations | Box Breathing         | 4 · 4 · 4 · 4              | Dot tracing a square|
+| Foundations | Soft Landing          | 4 in · 8 out               | Drifting leaves     |
+| Balance     | 4·7·8 Breath          | 4 · 7 · 8                  | Moonlit night sky   |
+| Balance     | Coherent Breathing    | 5.5 in · 5.5 out           | Orb riding a wave   |
+| Balance     | Alternate Nostril     | 4 · 4 · 6 each side        | Twin lotus petals   |
+| Balance     | Ocean Breath (Ujjayi) | 5 in · 5 out               | Rising tide pool    |
+| Advanced    | Power Breath          | 30 breaths + retention ×3  | Flaring ember       |
+| Journeys    | Deep Rest Journey     | 4 guided chapters          | Aurora night        |
 
-2. Start the app
+Advanced breathwork shows a safety acknowledgement before starting and never
+presents itself as risk-free. All content is offline — no login, no network.
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it on your phone (fastest demo)
 
 ```bash
-npm run reset-project
+cd stillwave
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Install **Expo Go** from the App Store / Play Store, make sure the phone is on
+the same Wi-Fi as this machine, then scan the QR code the command prints.
+The app runs natively with haptics, keep-awake and 60 fps animations.
 
-### Other setup steps
+## Run as a PWA
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npx expo export --platform web   # outputs dist/
+npx serve dist -s                # or deploy dist/ to Netlify/Vercel/Cloudflare
+```
 
-## Learn more
+Open the URL on your phone and use **Add to Home Screen** — the manifest,
+icons and theme colour are already wired up, so it installs with the
+Stillwave icon and runs full-screen.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Ship to the stores
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The project is EAS-ready (`ios.bundleIdentifier` / `android.package` are set
+to `com.stillwave.app`):
 
-## Join the community
+```bash
+npm i -g eas-cli
+eas login
+eas build --platform ios      # App Store build (needs an Apple developer account)
+eas build --platform android  # .aab / .apk
+```
 
-Join our community of developers creating universal apps.
+## Architecture
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+src/
+  app/                 expo-router screens
+    index.tsx          home — greeting, suggestion, rituals, categories
+    method/[id].tsx    teaching card, pattern diagram, safety, duration
+    practice/[id].tsx  live session — cues, countdowns, retention, stats
+    +html.tsx          web shell (PWA manifest + iOS meta)
+  data/methods.ts      all method content, patterns, palettes, copy
+  engine/
+    useBreathSession.ts  phase state machine (loops, cycles, retention, pause)
+    haptics.ts           gentle haptic grammar (phase/segment/complete)
+  components/
+    visuals/           9 distinct Reanimated breathing animations
+    MethodCard, PatternBar, PressableScale, Icon, MethodGlyph
+  constants/theme.ts   pastel design tokens (ink, canvas, radii, type, shadows)
+  hooks/useStorage.ts  favorites + practice stats (AsyncStorage)
+scripts/make-icons.mjs generates all app icons + PWA icons from inline SVG
+```
+
+Stack: Expo SDK 57 · React Native 0.86 · expo-router · Reanimated 4 ·
+react-native-svg · expo-haptics · AsyncStorage · TypeScript strict.
+
+## Care notes
+
+Breathing practice supports wellbeing; it isn’t medical care. The app repeats
+this in-product, gates intense practices behind a safety sheet, and avoids
+medical claims by design. Keep it that way when adding content.
